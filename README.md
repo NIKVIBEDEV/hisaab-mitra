@@ -1,5 +1,8 @@
 # Hisaab Mitra — Billing software portfolio
 
+[![Reference tests](https://github.com/NIKVIBEDEV/hisaab-mitra/actions/workflows/tests.yml/badge.svg)](https://github.com/NIKVIBEDEV/hisaab-mitra/actions/workflows/tests.yml)
+
+
 **Status:** Product initiative. This document describes the intended product architecture and does not claim production readiness.
 
 ## Product goal
