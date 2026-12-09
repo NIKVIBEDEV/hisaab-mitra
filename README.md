@@ -38,3 +38,11 @@ Rounding, discounts, tax totals, duplicate invoice numbers, access controls, and
 This repository includes an AI-assisted illustrative invoice arithmetic example, separate from the actual product. Tax configuration and compliance must be independently validated.
 
 Run: `python -m unittest -v`.
+
+## Database engineering reference
+
+[PostgreSQL schema](db/schema.sql) · [SQL regression fixture](db/test_schema.sql) · [Architecture decision record](docs/adr/0001-exact-money.md)
+
+[![Database checks](https://github.com/NIKVIBEDEV/hisaab-mitra/actions/workflows/database.yml/badge.svg)](https://github.com/NIKVIBEDEV/hisaab-mitra/actions/workflows/database.yml)
+
+The database CI uses a disposable PostgreSQL container, not live customer infrastructure. This is an illustrative schema, not a GST-compliant production database.
