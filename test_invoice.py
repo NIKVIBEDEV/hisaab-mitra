@@ -10,7 +10,7 @@ class InvoiceTests(unittest.TestCase):
     def test_zero_tax(self):
         self.assertEqual(invoice_total("10", 3)["total"], Decimal("30.00"))
     def test_invalid(self):
-        for price, qty, rate in [("-1", 1, "0"), ("1", 0, "0"), ("1", 1, "101"), ("NaN", 1, "0")]:
+        for price, qty, rate in [("-1", 1, "0"), ("1", 0, "0"), ("1", 1, "101"), ("NaN", 1, "0"), ("abc", 1, "0"), ("1", 1, "oops"), (1.2, 1, "0")]:
             with self.assertRaises(ValueError):
                 invoice_total(price, qty, rate)
 
