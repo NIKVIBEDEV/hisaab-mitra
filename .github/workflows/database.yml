@@ -1,0 +1,28 @@
+name: PostgreSQL reference checks
+on:
+  push:
+    branches: [main]
+    paths: ['db/**', '.github/workflows/database.yml']
+  pull_request:
+    paths: ['db/**', '.github/workflows/database.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test disposable PostgreSQL schema
+        run: |
+          set -eu
+          cid=$(docker run --rm -d --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 40); do
+            if docker exec "$cid" pg_isready -U postgres >/dev/null 2>&1 && docker exec "$cid" psql -U postgres -Atc 'SELECT 1' >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec -i "$cid" psql -U postgres -v ON_ERROR_STOP=1 < db/schema.sql
+          docker exec -i "$cid" psql -U postgres -v ON_ERROR_STOP=1 < db/test_schema.sql
